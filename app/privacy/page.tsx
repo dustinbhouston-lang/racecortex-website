@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPageWrapper>
       <h1>RaceCortex Privacy Policy</h1>
       <p>
-        <strong>Last updated: 17 June 2026</strong>
+        <strong>Last updated: 29 December 2026</strong>
       </p>
 
       <p>
@@ -41,8 +41,15 @@ export default function PrivacyPage() {
           runaway costs), and <strong>diagnostics</strong> (to fix crashes and bugs).
         </li>
         <li>
-          A lot of data <strong>never leaves your PC</strong> — your iRacing
-          telemetry, local session history, and preferences are processed locally.
+          A lot of data <strong>never leaves your PC</strong> — your raw iRacing
+          telemetry (including your saved telemetry files), local session history,
+          and preferences are processed locally. We don't read or upload your car
+          setups.
+        </li>
+        <li>
+          If you use the <strong>team features</strong>, your team's race plans and
+          live race information are <strong>stored online</strong> so your teammates
+          can see them. Other teams can't.
         </li>
         <li>
           We <strong>do not sell your data</strong> and don't show ads.
@@ -87,8 +94,45 @@ export default function PrivacyPage() {
         <strong>
           audio is sent to our speech-to-text provider (Groq) for transcription
         </strong>
-        . We use the resulting text to understand your request. We do not retain your
-        voice recordings.
+        . The resulting text is sent to our AI provider (Anthropic) so Clive can
+        understand and answer it. We do not retain your voice recordings. We use your
+        voice only to transcribe what you said — never to identify you, and we do not
+        create voiceprints.
+      </p>
+
+      <p>
+        <strong>Team data (only if you join a RaceCortex team).</strong> To share a
+        race between teammates, we store the following online:
+      </p>
+      <ul>
+        <li>
+          <strong>Team details:</strong> your team's name, its members' display names,
+          and each member's role and permissions.
+        </li>
+        <li>
+          <strong>Race plans:</strong> events, stints, drivers, fuel, tyre and pit-stop
+          plans, and the hours and time zone each driver enters as available.
+        </li>
+        <li>
+          <strong>Live race information,</strong> sent from the driving PC when an event
+          is activated: fuel, stint, race position and gaps, pit stops, strategy calls,
+          the current driver's iRacing name and ID, and the car numbers, names and
+          positions of the other cars in the session.
+        </li>
+        <li>
+          <strong>Team logbook:</strong> a record of the race that stays after it ends,
+          including laps, fuel used, stints, pit stops, driver changes, and the strategy
+          calls Clive made.
+        </li>
+        <li>
+          <strong>Requests and changes:</strong> pit-plan requests teammates send to the
+          car, and a log of changes to the team, such as invites and roles.
+        </li>
+      </ul>
+      <p>
+        Only active members of your team can see your team's data in RaceCortex. Other
+        teams can't. As the operator, RaceCortex LLC can access it, and we do so only to
+        run and support the service, fix problems, or when you ask us to.
       </p>
 
       <p>
@@ -134,8 +178,10 @@ export default function PrivacyPage() {
       <p>
         Much of what RaceCortex handles is{" "}
         <strong>processed locally and not collected by us</strong>, including: your
-        raw iRacing telemetry stream, locally cached session history and analysis,
-        your saved preferences and overlay layout, and your application logs (these
+        raw iRacing telemetry stream; your saved iRacing telemetry files (including
+        sessions recorded before you installed RaceCortex), which the app may read to
+        improve strategy accuracy; locally cached session history and analysis; your
+        saved preferences and overlay layout, and your application logs (these
         stay on your PC unless you choose to send them via "Report a problem"). Your
         sign-in token is stored securely in the Windows Credential Manager on your
         machine.
@@ -144,8 +190,9 @@ export default function PrivacyPage() {
       <h2>3. How we use information</h2>
       <ul>
         <li>
-          <strong>Provide the service</strong> — generate Clive's engineer responses,
-          coaching, and strategy.
+          <strong>Provide the service</strong> — generate Clive's engineer responses
+          and strategy, and share your race with your team if you use the team
+          features.
         </li>
         <li>
           <strong>Operate and protect it</strong> — authenticate you, enforce spending
@@ -186,20 +233,29 @@ export default function PrivacyPage() {
                 <strong>Supabase</strong>
               </td>
               <td>Accounts/auth + operational database</td>
-              <td>Email, hashed password, beta status, usage metrics</td>
+              <td>
+                Email, hashed password, beta status, usage metrics, and team data if you
+                use the team features
+              </td>
             </tr>
             <tr>
               <td>
-                <strong>Vercel</strong> (incl. <strong>AI Gateway</strong>)
+                <strong>Vercel</strong>
               </td>
-              <td>Hosts our API proxy; routes AI requests</td>
-              <td>Request metadata; relays gameplay context to Anthropic</td>
+              <td>
+                Hosts our API proxy, which relays requests to our AI, speech-to-text and
+                voice providers
+              </td>
+              <td>
+                Request metadata; relays gameplay context, push-to-talk audio and
+                transcribed requests
+              </td>
             </tr>
             <tr>
               <td>
                 <strong>Anthropic</strong> (Claude)
               </td>
-              <td>Generates Clive's responses/coaching</td>
+              <td>Understands your requests and generates Clive's responses and strategy</td>
               <td>Gameplay/telemetry context + your transcribed requests</td>
             </tr>
             <tr>
@@ -265,7 +321,9 @@ export default function PrivacyPage() {
       <p>
         During the beta we keep account and usage data for as long as your account is
         active, and diagnostic data per our providers' defaults (for example, Sentry
-        currently retains events about 30 days). When the beta ends or you ask us to
+        currently retains events about 30 days). Team plans and logbooks are kept until
+        you ask us to delete them; they aren't deleted automatically after a race. When
+        the beta ends or you ask us to
         delete your account, we'll delete or anonymize your personal data within a
         reasonable period, except where we must keep it for legal/security reasons.
       </p>
@@ -287,7 +345,7 @@ export default function PrivacyPage() {
         <li>
           <strong>Access / correction / deletion:</strong> email us at{" "}
           <strong>privacy@racecortex.com</strong> and we'll help you access or delete
-          your account data.
+          your account data. You can also ask us to delete your team's data.
         </li>
         <li>
           <strong>Region-specific rights:</strong> depending on where you live (e.g.,
