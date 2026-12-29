@@ -63,7 +63,7 @@ export interface BetaInviteEmailProps {
 
 const defaults = {
   downloadUrl: "https://racecortex.com/download",
-  discordUrl: "https://discord.gg/5GJVYXAT7",
+  discordUrl: "https://discord.gg/UNEaTpaKTh",
   supportEmail: "beta@racecortex.com",
   baseUrl: "https://racecortex.com",
 }
